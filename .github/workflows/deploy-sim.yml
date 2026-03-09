@@ -58,3 +58,4 @@ jobs:
           echo ""
           echo "🎉 部署完成！网站已更新至最新版本。"
           echo "🌐 访问地址: http://your-domain.com"
+# Trigger check
