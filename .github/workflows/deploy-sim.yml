@@ -1,0 +1,60 @@
+name: Simulate Deploy (Local Demo)
+# 定义名字
+# 整体都是模拟实际的环境，里面的检查并非真的检查，需要到时候替换成真实的代码
+
+# 1. 触发条件：当你 push 代码到 main 分支时
+on:
+  push:
+    branches:
+      - main
+
+# 2. 定义任务
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest  # 在 GitHub 的 Ubuntu 服务器上运行
+    
+    steps:
+      # 步骤 A: 下载你的代码
+      - name: Checkout Code
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 0  # 获取所有历史记录
+
+      # 步骤 B: 模拟环境检查
+      - name: Check Environment
+        run: |
+          echo "🔍 正在检查代码..."
+          echo "✅ 发现 settings.py 已配置 DEBUG=False"
+          echo "✅ 发现 .env 文件已忽略 (安全)"
+          
+      # 步骤 C: 模拟运行测试 (CI)
+      - name: Run Tests (Simulated)
+        run: |
+          echo "🧪 正在运行 Django 测试套件..."
+          # 这里本来应该是: python manage.py test
+          # 为了演示，我们假装测试通过了
+          sleep 2 
+          echo "✅ 所有 15 个测试用例已通过！"
+
+      # 步骤 D: 模拟构建镜像 (Build)
+      - name: Build Docker Image (Simulated)
+        run: |
+          echo "🏗️  正在构建 Docker 镜像..."
+          echo "Step 1/5: FROM python:3.9"
+          echo "Step 2/5: COPY requirements.txt ..."
+          echo "Step 3/5: RUN pip install ..."
+          echo "Step 4/5: COPY . ."
+          echo "Step 5/5: CMD ..."
+          echo "✅ 镜像构建成功 (ID: sha256-abc123)"
+
+      # 步骤 E: 模拟部署到服务器 (CD)
+      - name: Deploy to Production (Simulated)
+        run: |
+          echo "🚀 开始部署到生产服务器..."
+          echo "📡 正在通过 SSH 连接到服务器 (192.168.1.100)..."
+          echo "📥 正在拉取最新代码 (git pull)..."
+          echo "🔄 正在重启容器 (docker-compose up -d)..."
+          echo "🧹 正在清理旧镜像..."
+          echo ""
+          echo "🎉 部署完成！网站已更新至最新版本。"
+          echo "🌐 访问地址: http://your-domain.com"
